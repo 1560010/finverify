@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FinVerify — 金融主张核验</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23084f4a'/%3E%3Cpath d='M8 17.5l4.2 4.2L24 10' fill='none' stroke='%23eef2f5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <main class="shell">
+      <header class="hero">
+        <p class="brand">FinVerify</p>
+        <h1>美股金融主张真实性核验</h1>
+        <p class="lede">
+          以 SEC 原始披露为基准，交叉对照本地 FMP，并标注数据质量。不以单一来源下定论。
+        </p>
+      </header>
+
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title" class="visually-hidden">提交主张</h2>
+        <form id="check-form">
+          <label class="field">
+            <span class="label">主张 Claim</span>
+            <textarea
+              id="claim"
+              name="claim"
+              rows="3"
+              required
+              placeholder="例如：Apple reported about $391 billion in revenue for FY2024"
+            >Apple reported about $391 billion in revenue for FY2024</textarea>
+          </label>
+          <div class="row">
+            <label class="field grow">
+              <span class="label">股票代码 Ticker</span>
+              <input id="ticker" name="ticker" value="AAPL" required maxlength="12" />
+            </label>
+            <label class="field year">
+              <span class="label">财年（可选）</span>
+              <input id="fiscal-year" name="fiscal_year" type="number" min="1990" max="2100" placeholder="2024" />
+            </label>
+            <button type="submit" id="run-btn" class="run">核验 Run</button>
+          </div>
+          <p id="form-error" class="error" hidden></p>
+        </form>
+      </section>
+
+      <section id="result" class="result" hidden aria-live="polite"></section>
+    </main>
+    <footer class="foot">
+      <span>FinVerify v<span id="ver">0.1</span></span>
+      <span>研究辅助 · 非投资建议</span>
+    </footer>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -8,11 +8,13 @@ authors = [
 ]
 requires-python = ">=3.11"
 dependencies = [
+    "fastapi>=0.165.2",
     "httpx>=0.29.0",
     "litellm>=1.112.2",
     "pydantic>=2.14.4",
     "rich>=15.0.0",
     "typer>=0.29.3",
+    "uvicorn>=0.55.0",
 ]
 
 [project.scripts]
@@ -40,4 +42,9 @@ target-version = "py311"
 ignore = [
     "B008",   # Typer Option/Argument defaults
     "BLE001", # optional LLM path catches broad exceptions intentionally
+]
+
+[tool.uv.build-backend]
+source-include = [
+    "src/finverify/static/**",
 ]
