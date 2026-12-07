@@ -1,0 +1,43 @@
+[project]
+name = "finverify"
+version = "0.1.0"
+description = "US-equity financial claim verification engine with SEC evidence and FMP cross-check"
+readme = "README.md"
+authors = [
+    { name = "FinVerify", email = "finverify@example.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.29.0",
+    "litellm>=1.112.2",
+    "pydantic>=2.14.4",
+    "rich>=15.0.0",
+    "typer>=0.29.3",
+]
+
+[project.scripts]
+finverify = "finverify.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+ignore = [
+    "B008",   # Typer Option/Argument defaults
+    "BLE001", # optional LLM path catches broad exceptions intentionally
+]
