@@ -25,6 +25,29 @@ uv sync
 
 This installs the `finverify` console script into `.venv`.
 
+## Web UI + API
+
+Same verification pipeline as the CLI, with a bilingual (中文 / English) single-page UI.
+
+```bash
+uv run finverify serve
+# open http://127.0.0.1:8000/
+```
+
+Equivalent:
+
+```bash
+uv run uvicorn finverify.api:app --host 127.0.0.1 --port 8000
+```
+
+- `GET /` — web UI (pre-filled AAPL FY2024 revenue demo claim)
+- `POST /api/check` — JSON body `{ "claim": "...", "ticker": "AAPL" }`
+- `GET /api/health` — liveness
+
+Optional serve flags: `--host`, `--port / -p`, `--reload`, `-v`.
+
+Demo claim (pre-filled in the UI): *Apple reported about $391 billion in revenue for FY2024* / ticker `AAPL`. After **核验 Run**, you should see verdict **支持 / supported**, SEC accession, FMP compare, and data quality. A sample screenshot lives at `examples/finverify-ui-aapl-fy2024.png`.
+
 ## CLI
 
 ```bash
@@ -129,7 +152,9 @@ src/finverify/
   discrepancy/     # SEC vs FMP gap notes
   verifier/        # historical-fact engine
   report/          # Markdown renderer
-  cli.py
+  static/          # Web UI (HTML/CSS/JS)
+  api.py           # FastAPI app
+  cli.py           # check + serve
 ```
 
 ## Development

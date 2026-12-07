@@ -105,5 +105,31 @@ def check_cmd(
         raise typer.Exit(code=2)
 
 
+@app.command("serve")
+def serve_cmd(
+    host: str = typer.Option("127.0.0.1", "--host", help="Bind host."),
+    port: int = typer.Option(8000, "--port", "-p", help="Bind port."),
+    reload: bool = typer.Option(False, "--reload", help="Auto-reload on code changes."),
+    verbose: bool = typer.Option(False, "--verbose", "-v", help="Enable debug logging."),
+) -> None:
+    """Start the FinVerify web UI + JSON API (FastAPI / Uvicorn)."""
+    setup_logging(verbose=verbose)
+    try:
+        import uvicorn
+    except ImportError as exc:  # pragma: no cover
+        err_console.print("[red]uvicorn is required. Run: uv sync[/red]")
+        raise typer.Exit(code=1) from exc
+
+    console.print(f"[green]FinVerify UI[/green] → http://{host}:{port}/")
+    console.print(f"API health → http://{host}:{port}/api/health")
+    uvicorn.run(
+        "finverify.api:app",
+        host=host,
+        port=port,
+        reload=reload,
+        log_level="debug" if verbose else "info",
+    )
+
+
 if __name__ == "__main__":
     app()
